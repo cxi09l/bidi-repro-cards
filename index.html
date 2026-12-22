@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn one mixed-direction line into a reproducible bug report, privately in your browser.">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Bidi Repro Cards</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work" data-t="skip">Skip to workspace</a>
+  <header class="topbar"><div class="shell top-inner">
+    <a class="brand" href="#top" aria-label="Bidi Repro Cards"><img width="36" height="36" alt="" src="./assets/mark.svg"> <b dir="ltr">Bidi Repro Cards</b></a>
+    <div class="top-actions"><span class="local"><i></i><span data-t="private">Runs on your device</span></span><button id="language" class="button language" type="button" lang="ar" dir="rtl">العربية</button></div>
+  </div></header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span data-t="category">UNICODE WORKBENCH</span><span aria-hidden="true" class="eyebrow-divider"></span><span dir="ltr">UTF-8</span></div>
+        <h1 id="title" data-t="head1">Reproduce mixed-direction text</h1>
+        <p data-t="intro">Compare how one line renders in the browser and terminal. Export the exact UTF-8 bytes and ready-to-paste Markdown for a reproducible bug report.</p>
+      </div>
+    </section>
+    <noscript>This workbench needs JavaScript. / تحتاج الأداة إلى JavaScript.</noscript>
+    <div class="work-grid" id="work">
+      <section class="panel" aria-labelledby="fixture-title">
+        <div class="panel-top"><span class="stage" aria-hidden="true">01</span><div><h2 id="fixture-title" data-t="sourceHead">Source line</h2><p data-t="sourceHint">Paste one line exactly as it appeared.</p></div></div>
+        <div class="panel-body source-body">
+          <div class="field-head"><label for="fixture" data-t="fixture">Literal fixture</label><button id="sample" type="button" class="link" data-t="sample">Load example</button></div>
+          <textarea id="fixture" dir="auto" rows="3" wrap="soft" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="fixture-hint fixture-error"></textarea>
+          <div class="field-meta"><span id="fixture-hint" data-t="limit">One line · up to 280 code points</span><span id="counter" dir="ltr"></span></div>
+          <p id="fixture-error" class="error" role="status" hidden></p>
+          <fieldset class="direction"><legend data-t="base">Browser base direction</legend><div class="segments">
+            <label><input type="radio" name="direction" value="auto" checked><span data-t="auto">Auto</span></label>
+            <label><input type="radio" name="direction" value="ltr"><span dir="ltr">LTR <b>→</b></span></label>
+            <label><input type="radio" name="direction" value="rtl"><span dir="ltr">RTL <b>←</b></span></label>
+          </div></fieldset>
+          <div class="attach">
+            <div class="field-head"><span class="label" data-t="shot">Terminal screenshot</span><span class="optional" data-t="optional">Optional</span></div>
+            <label class="upload" for="shot-file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="21" height="21" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.25"/><path d="m4 17 5-4 3 2.5 4-5 4.5 6"/></svg><span data-t="choose">Choose image</span><input id="shot-file" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="shot-hint"></label>
+            <div class="attached" id="attached" hidden><span id="attached-name" dir="auto"></span><button type="button" class="link" id="remove" data-t="remove">Remove</button></div>
+            <p id="shot-hint" class="field-note" data-t="shotHint">PNG, JPEG or WebP up to 8 MB. Crop out anything private.</p>
+            <p id="shot-error" class="error" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+      <section class="panel evidence" aria-labelledby="evidence-title">
+        <div class="panel-top"><span class="stage" aria-hidden="true">02</span><div><h2 id="evidence-title" data-t="evidenceHead">Compare the evidence</h2><p data-t="evidenceHint">Same source, a separate visual reference.</p></div></div>
+        <div class="panel-body evidence-body">
+          <div class="viewport-box"><div class="viewport-label"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m6 8 2 2-2 2m4 0h4"/></svg><span data-t="browser">Browser reference</span><b id="direction-tag" dir="ltr">AUTO / RTL</b></div><div class="browser-scroll"><div id="browser-line" dir="auto" role="region" tabindex="0" aria-label="Rendered browser text"></div></div><p id="overflow-hint" hidden data-t="overflow">Scroll sideways to see the full line</p></div>
+          <figure class="terminal" id="terminal"><figcaption data-t="terminal">Terminal evidence</figcaption><p id="terminal-empty" data-t="terminalEmpty">No screenshot yet. Add one to document what the terminal showed.</p><img alt="Terminal screenshot selected by you" id="terminal-image" hidden></figure>
+          <div class="facts" role="group" aria-label="Fixture statistics"><div><b id="points">0</b><span data-t="points">Code points</span></div><div><b id="byte-count">0</b><span data-t="bytes">UTF-8 bytes</span></div><div><b id="controls-count">0</b><span data-t="controls">Bidi controls</span></div></div>
+          <details class="inspect"><summary data-t="inspect">Inspect bytes and characters</summary><div class="inspect-content" id="inspect-content" hidden>
+            <h3 data-t="hex">UTF-8 in hex</h3><code id="hex" dir="ltr"></code>
+            <h3 data-t="escaped">ASCII-escaped source (JSON)</h3><code id="escape" dir="ltr"></code>
+            <h3 id="char-heading" data-t="order">Characters in source order</h3><div class="characters" id="characters" dir="ltr" role="region" aria-labelledby="char-heading" tabindex="0"></div>
+          </div><p id="inspect-empty" class="field-note" data-t="empty">Paste a valid line to inspect it.</p></details>
+          <p class="field-note reference-note" data-t="reference">A browser view is a reference, not the expected output for every terminal.</p>
+        </div>
+      </section>
+    </div>
+    <section class="export" aria-labelledby="export-title">
+      <div class="export-copy"><span class="stage" aria-hidden="true">03</span><div><h2 id="export-title" data-t="exportHead">Take it to an issue</h2><p data-t="exportHint">Copy the Markdown. Add the PNG card for the visual comparison or the UTF-8 file for byte-exact repros.</p></div></div>
+      <div class="export-buttons"><button id="copy" type="button" class="button primary" data-t="copy">Copy Markdown</button><button id="png" type="button" class="button" data-t="png">Save PNG card</button><button id="txt" type="button" class="button" data-t="txt">Save UTF-8</button></div>
+      <p class="export-status" id="status" role="status"></p>
+    </section>
+    <footer class="site-footer"><span dir="ltr">BIDI REPRO CARDS <b>v1.0</b></span><p data-t="footer">No account, no upload, no saved input. Check your exports before sharing.</p></footer>
+  </main>
+  <dialog id="copy-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title" data-t="dialogTitle">Bug report Markdown</h2><button type="button" class="button" id="close-dialog" data-t="close">Close</button></div><p data-t="copyManually">Clipboard unavailable. Select and copy the report below.</p><label class="visually-hidden" for="markdown" data-t="dialogTitle">Bug report Markdown</label><textarea id="markdown" readonly dir="ltr" rows="12"></textarea></dialog>
+</body>
+</html>

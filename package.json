@@ -1,0 +1,20 @@
+{
+  "name": "bidi-repro-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first browser workbench for mixed-direction text bug reports.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "offline": "node scripts/offline.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "@axe-core/playwright": "4.14.1"
+  }
+}
