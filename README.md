@@ -2,7 +2,7 @@
 
 A local browser workbench for filing reproducible bugs about mixed-direction text. Give the maintainer the literal line, its exact UTF-8 bytes, and a visual reference they can compare with your terminal.
 
-[العربية](#العربية) · [Sample fixture](examples/mixed-order.txt) · [Run locally](#run-locally) · [15-second demo](docs/demo.mp4)
+[Try the web app](https://cxi09l.github.io/bidi-repro-cards/) · [العربية](#العربية) · [Sample fixture](examples/mixed-order.txt) · [Run locally](#run-locally) · [15-second demo](docs/demo.mp4)
 
 ![Bidi Repro Cards showing the source line on the left and the browser reference on the right](docs/workbench.webp)
 
