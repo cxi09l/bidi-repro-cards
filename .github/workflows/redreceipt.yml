@@ -1,0 +1,31 @@
+name: RedReceipt (shadow)
+
+# Shadow mode: a receipt on every pull request, never a blocker.
+# Read-only job, no secrets. The ephemeral runner is the boundary because
+# this suite needs a browser, which the no-network container cannot provide.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: RedReceipt shadow check
+        continue-on-error: true
+        uses: cxi09l/redreceipt@main
+        with:
+          test-command: 'node --test {tests}'
+          sandbox: none
